@@ -2,9 +2,11 @@
 
 ## Project Structure & Module Organization
 
-This is a Java 17 Maven service for an OAuth2 authorization server. Main code lives in `src/main/java/io/github/opensabre/authorization`, organized by responsibility: `config`, `oauth2`, `service`, `dao`, `entity`, `provider`, `rest`, and `exception`. Runtime configuration is in `src/main/resources/application.yml` and `bootstrap.yml`. SQL initialization scripts are in `src/main/resources/db`. Thymeleaf pages are in `src/main/resources/templates`, and static CSS/images are in `src/main/resources/static/assets`. Tests mirror the main package under `src/test/java`; test configuration is in `src/test/resources/application.yml`.
+This is a Maven service for an OAuth2 authorization server. Main code lives in `src/main/java/io/github/opensabre/authorization`, organized by responsibility: `config`, `oauth2`, `service`, `dao`, `entity`, `provider`, `rest`, and `exception`. Runtime configuration is in `src/main/resources/application.yml` and `bootstrap.yml`. SQL initialization scripts are in `src/main/resources/db`. Thymeleaf pages are in `src/main/resources/templates`, and static CSS/images are in `src/main/resources/static/assets`. Tests mirror the main package under `src/test/java`; test configuration is in `src/test/resources/application.yml`.
 
 ## Build, Test, and Development Commands
+
+Use JDK 25 for local Maven builds to match CI. Maven compiles with `--release 21`. Check the JDK Maven uses with `mvn -v`.
 
 - `mvn test`: runs JUnit 5/Spring Boot tests, using H2 where configured for test database behavior.
 - `mvn package`: compiles, tests, and builds the executable JAR under `target/`.
@@ -16,7 +18,7 @@ Before local startup, provision MySQL, RabbitMQ, and Nacos, then apply the DDL/D
 
 ## Coding Style & Naming Conventions
 
-Use Java 17 and the existing Spring Boot style. Keep package names under `io.github.opensabre.authorization`. Use 4-space indentation, constructor or resource injection consistently with surrounding classes, and clear suffixes such as `Controller`, `Service`, `ServiceImpl`, `Mapper`, `Config`, `Provider`, `Po`, `Vo`, `Form`, and `Param`. Prefer descriptive method names and keep OAuth2/security configuration changes localized to `config` or `oauth2`.
+Use Java 21 language features and follow the existing Spring Boot style. Keep package names under `io.github.opensabre.authorization`. Use 4-space indentation, constructor or resource injection consistently with surrounding classes, and clear suffixes such as `Controller`, `Service`, `ServiceImpl`, `Mapper`, `Config`, `Provider`, `Po`, `Vo`, `Form`, and `Param`. Prefer descriptive method names and keep OAuth2/security configuration changes localized to `config` or `oauth2`.
 
 ## Testing Guidelines
 
